@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="高中生个人主页 - 记录成长、项目与荣誉">
+    <title>Oscar Zhao · 个人主页</title>
+    <style>
+        :root {
+            --primary: #6db3f2;
+            --primary-dark: #5ba4e8;
+            --primary-light: rgba(109,179,242,0.12);
+            --text: #e4e8ee;
+            --text-light: #9aa4b8;
+            --text-lighter: #6b7488;
+            --bg: #0f1117;
+            --card-bg: #1a1d27;
+            --border: #252836;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+            --shadow: 0 2px 16px rgba(0,0,0,0.3);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.4);
+            --radius: 14px;
+            --radius-sm: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== 导航栏 ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(15,17,23,0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            transition: box-shadow 0.3s;
+        }
+        nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+
+        .nav-inner {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14.5px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        /* ===== 布局容器 ===== */
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section { padding: 80px 0; }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding-top: 148px;
+            padding-bottom: 60px;
+            text-align: center;
+        }
+        .avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            margin: 0 auto 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(109,179,242,0.2);
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .avatar::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 3px solid rgba(74,123,223,0.12);
+            pointer-events: none;
+        }
+
+        .school-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+            color: #e4e8ee;
+        }
+        .hero .school {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .hero .tagline {
+            font-size: 16px;
+            color: var(--text-lighter);
+            font-weight: 400;
+        }
+        .hero .motto {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 18px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        /* ===== 区块标题 ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 3px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .section-subtitle {
+            font-size: 15px;
+            color: var(--text-lighter);
+            margin-top: 6px;
+        }
+
+        /* ===== 自我介绍 ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .about-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .about-card.full { grid-column: 1 / -1; }
+
+        .about-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .about-card h3 .icon { font-size: 20px; }
+        .about-card p {
+            font-size: 14.5px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        .about-card p:last-child { margin-bottom: 0; }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .skill-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .skill-tag:hover {
+            background: rgba(109,179,242,0.22);
+            transform: translateY(-1px);
+        }
+
+        /* 时间线 (获奖) */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--border);
+            border-radius: 1px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 7px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--card-bg);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+        .timeline-item .year {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+        .timeline-item .award-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .timeline-item .award-detail {
+            font-size: 13px;
+            color: var(--text-lighter);
+            margin-top: 2px;
+        }
+
+        /* ===== 项目 ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 18px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), #8ab4f8);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .project-card:hover::before { opacity: 1; }
+
+        .project-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .project-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+        .project-card p {
+            font-size: 13.5px;
+            color: var(--text-light);
+            line-height: 1.65;
+        }
+        .project-tech {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 14px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        /* ===== 联系方式 ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 14px;
+        }
+        .contact-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+        .contact-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            border-color: #d0ddf8;
+        }
+        .contact-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .contact-text strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 1px;
+        }
+        .contact-text span {
+            font-size: 12.5px;
+            color: var(--text-lighter);
+        }
+
+        /* ===== 页脚 ===== */
+        footer {
+            text-align: center;
+            padding: 36px 24px;
+            color: var(--text-lighter);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+        }
+        footer .heart { color: #e25555; }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 700px) {
+            .hero { padding-top: 130px; }
+            .hero h1 { font-size: 30px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links a { font-size: 13px; padding: 5px 10px; }
+            section { padding: 56px 0; }
+            .section-title { font-size: 24px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 400px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="nav-logo">Home</a>
+            <ul class="nav-links">
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#awards">获奖</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Hero 区域 ===== -->
+    <section class="hero container" id="home">
+        <div class="avatar"><img src="school-logo.jpg" alt="赵征程头像"></div>
+        <h1>赵征程 <span style="font-weight:400;font-size:24px;color:#64748b;">Oscar</span></h1>
+        <p class="school">上海市大同中学</p>
+        <p class="tagline">热爱足球、钢琴与德语</p>
+        <p class="motto">"Jedes Ende ist ein neuer Anfang."</p>
+    </section>
+
+    <!-- ===== 自我介绍 ===== -->
+    <section class="container" id="about">
+        <div class="section-header">
+            <span class="section-label">ABOUT</span>
+            <h2 class="section-title">关于我</h2>
+            <p class="section-subtitle">一个正在成长中的高中生开发者</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card full">
+                <h3><span class="icon">👋</span> 自我介绍</h3>
+                <p>你好！我是赵征程（Oscar），一名来自上海市大同中学的高中生。我热爱探索新事物，对技术、音乐和语言都有浓厚的兴趣。</p>
+                <p>课余时间，我喜欢在绿茵场上踢足球，享受团队合作的激情；也喜欢坐在钢琴前弹奏自己喜欢的曲子，用音乐表达情感。同时，我还在学习德语，希望有朝一日能去德国交流学习，感受不同的文化。</p>
+            </div>
+
+            <div class="about-card">
+                <h3><span class="icon">🛠</span> 兴趣特长</h3>
+                <div class="skills">
+                    <span class="skill-tag">⚽ 足球</span>
+                    <span class="skill-tag">🎹 钢琴</span>
+                    <span class="skill-tag">🇩🇪 德语</span>
+                    <span class="skill-tag">HTML / CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Python 基础</span>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">产品策划</span>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h3><span class="icon">📚</span> 教育背景</h3>
+
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                    <img src="avatar.jpg" alt="上海市大同中学校徽" class="school-logo">
+                    <div>
+                        <p style="margin-bottom:0;"><strong>上海市大同中学</strong></p>
+                        <p style="margin-bottom:0;font-size:13px;color:var(--text-lighter);">高中 · 在读</p>
+                    </div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                    <img src="sfls-logo.jpg" alt="上外松外校徽" class="school-logo">
+                    <div>
+                        <p style="margin-bottom:0;"><strong>上海外国语大学松江外国语学校</strong></p>
+                        <p style="margin-bottom:0;font-size:13px;color:var(--text-lighter);">小学、初中 · 九年一贯制</p>
+                    </div>
+                </div>
+
+                <p style="margin-top:10px;">在校期间积极参与课外活动</p>
+                <p>对工程设计与科技创新有浓厚兴趣</p>
+                <p>德语学习中，目前 A1 水平</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 获奖 ===== -->
+    <section class="container" id="awards">
+        <div class="section-header">
+            <span class="section-label">HONORS</span>
+            <h2 class="section-title">获奖经历</h2>
+            <p class="section-subtitle">每一份荣誉都是成长的见证</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card full">
+                <h3><span class="icon">🏆</span> 上海未来工程师大赛</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="year">市级荣誉</div>
+                        <div class="award-title">上海市未来工程师大赛</div>
+                        <div class="award-detail">市级二等奖</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">区级荣誉</div>
+                        <div class="award-title">区级未来工程师大赛</div>
+                        <div class="award-detail">区级一等奖</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">区级荣誉</div>
+                        <div class="award-title">区级未来工程师大赛</div>
+                        <div class="award-detail">区级二等奖</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 项目展示 ===== -->
+    <section class="container" id="projects">
+        <div class="section-header">
+            <span class="section-label">PROJECTS</span>
+            <h2 class="section-title">项目展示</h2>
+            <p class="section-subtitle">动手实践是最好的学习方式</p>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <span class="project-icon">🥤</span>
+                <h3>校园饮品软件策划</h3>
+                <p>针对校园场景设计的一款饮品订购与管理软件方案，涵盖需求调研、功能规划、界面原型设计，旨在为同学们提供便捷的校园饮品服务体验。</p>
+                <span class="project-tech">🔧 产品策划 / Figma</span>
+            </div>
+
+            <div class="project-card">
+                <span class="project-icon">🦎</span>
+                <h3>爬行机器人</h3>
+                <p>基于仿生学原理设计制造的四足爬行机器人，通过连杆机构和电机驱动实现稳定爬行，参加了上海未来工程师大赛并获奖。</p>
+                <span class="project-tech">🔧 机械设计 / 电子电路</span>
+            </div>
+
+            <div class="project-card">
+                <span class="project-icon">⚽</span>
+                <h3>足球机器人</h3>
+                <p>设计制造的一款小型足球机器人，具备移动、带球和射门功能，通过遥控操作完成比赛任务，锻炼了机械组装与动手实践能力。</p>
+                <span class="project-tech">🔧 机器人制作 / 遥控技术</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 联系方式 ===== -->
+    <section class="container" id="contact">
+        <div class="section-header">
+            <span class="section-label">CONTACT</span>
+            <h2 class="section-title">联系我</h2>
+            <p class="section-subtitle">欢迎交流与联系</p>
+        </div>
+
+        <div class="contact-grid">
+            <a href="mailto:oscarmaryxushufang@icloud.com" class="contact-item">
+                <div class="contact-icon-box">📧</div>
+                <div class="contact-text">
+                    <strong>邮箱</strong>
+                    <span>oscarmaryxushufang@icloud.com</span>
+                </div>
+            </a>
+
+            <a href="https://github.com" target="_blank" rel="noopener" class="contact-item">
+                <div class="contact-icon-box">💻</div>
+                <div class="contact-text">
+                    <strong>GitHub</strong>
+                    <span>@OskuparZZC</span>
+                </div>
+            </a>
+
+            <div class="contact-item">
+                <div class="contact-icon-box">💬</div>
+                <div class="contact-text">
+                    <strong>微信</strong>
+                    <span>SmileEveryDay_22</span>
+                </div>
+            </div>
+
+            <a href="tel:17317892411" class="contact-item">
+                <div class="contact-icon-box">📞</div>
+                <div class="contact-text">
+                    <strong>电话</strong>
+                    <span>17317892411</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer>
+        <p>&copy; 2026 赵征程 (Oscar) · Made with <span class="heart">❤</span> and curiosity</p>
+    </footer>
+
+    <!-- 导航栏滚动阴影 -->
+    <script>
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+    </script>
+
+</body>
+</html>
